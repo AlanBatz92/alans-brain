@@ -50,7 +50,11 @@ events → schedule prior → acoustic fingerprint (details in the plan).
 
 ---
 
-### 4c. UAP Shape Census — **reframed 2026-06-29 as a vernacular/zeitgeist census**  (design: `PLAN-ufo-shapes.md`)
+### 4c. UAP Shape Census — **RETIRED 2026-12-03** (superseded by the claims database; code and data in git history at `20e9780`)
+
+*Kept below as a record of what was built.*
+
+#### Reframed 2026-06-29 as a vernacular/zeitgeist census  (design: `PLAN-ufo-shapes.md`)
 A census of **how the culture describes** UFO/UAP craft by **shape** (disc, sphere, triangle, cigar,
 Tic-Tac, egg…) across intentionally-curated sources — *how we talk and think* about the phenomenon,
 **not** a physical-truth claim; every mention cited back to its source. Built on the **actual vanilla
@@ -225,7 +229,6 @@ venue sites), only adding a source once its fetch is proven reliable.
 ### 4d. Witness Scenes — next  (source of truth: private UAP hub repo, `scenes/`)
 - Next cases: Santa Ana 1965 (Heflin), McMinnville 1950 (Trent), Socorro 1964 (Zamora), once Alan has gathered the materials for each.
 - Port the Villa Carlos Paz (1968) indoor scene as the engine's room module.
-- Shape Census: relink from the Paranormal page after the claims database is up (Alan, 2026-12-03).
 - Claims Database on the Paranormal page: the card is a placeholder until the hub's publishing gate (`publish.py` in uap-pipeline) exists and a first checked case passes it.
 - Cheyenne open items: 7 values still from memory (sound levels, skylight fraction, Magnus coefficients, pool cue butt), a refraction sensitivity run, the ridge crest distance as a range.
 - Update the hub's `tools/publish_site.py` to write the new engine layout (it still writes the old r128 `witness/engine.js`).
@@ -270,7 +273,8 @@ Two parts, both asset-gated:
 ## ✓ Done (recent)
 
 - **2026-12-03** — **Paranormal becomes "The UAP Record".** Media grid and `data/paranormal.json` removed;
-  cards for the Claims Database (in preparation) and Witness Scenes; Shape Census card removed for now. Closes the old "tidy the
+  cards for the Claims Database (in preparation) and Witness Scenes. **UAP Shape Census retired** (page, toolkit and data
+  removed; superseded by the claims database). Closes the old "tidy the
   Paranormal hub empty grid" item. See `Build History.md` (2026-12-03).
 
 - **2026-12-03** — **Witness Scenes: shared engine on vendored three.js 0.187.0, value tracing, Cheyenne v1.3.0.**

@@ -21,8 +21,10 @@ the witness reconstructions).
 - **The Claims Database** card says "In preparation" and has no link. Claims reach the site only through the
   publishing gate in the private UAP hub repo, which is not built yet.
 - **Witness Scenes** is marked Live with its live counts.
-- **The UAP Shape Census card is removed.** Alan sees the census as a rough early draft of what the claims
-  database will do; it comes back once the database is up. `ufo-shapes.html` itself stays where it is.
+- **The UAP Shape Census is retired.** Alan: the claims database supersedes it, because its craft mentions
+  can be searched and tabulated the same way. Removed `ufo-shapes.html`, the `ufo-shapes/` toolkit and
+  `data/ufo-shapes/` (which also took the cited book passages off the public site). Everything is still in
+  git history (last on `main` at `20e9780`); `PLAN-ufo-shapes.md` stays as the design record.
 - Removed: the curated media grid, its category/type filters and `data/paranormal.json` (it was empty).
 - Verified locally (headless Chromium, 1280 px and 390 px): no page errors, no sideways scroll, counts load.
 
