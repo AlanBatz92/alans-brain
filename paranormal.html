@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0e1a">
-  <title>Paranormal — Alan's Brain</title>
+  <title>Paranormal: the UAP record — Alan's Brain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -37,6 +37,21 @@
       .para-census-card { flex-wrap:wrap; gap:12px }
       .para-census-go { width:100%; text-align:right }
     }
+    /* Revamp 2026-12: the section is the public face of the UAP research system */
+    .para-lede { max-width:68ch; margin:-6px auto 28px; text-align:center; color:var(--text-muted);
+      font-size:1rem; line-height:1.6 }
+    .para-section-head { font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase;
+      letter-spacing:.14em; color:var(--text-muted); margin:6px 0 12px }
+    .para-census-card.is-soon { cursor:default }
+    .para-census-card.is-soon:hover { border-color:var(--border); transform:none }
+    .para-status { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+      text-transform:uppercase; letter-spacing:.1em; padding:3px 8px; border-radius:999px;
+      border:1px solid var(--border); color:var(--text-muted); margin-left:8px; vertical-align:middle }
+    .para-status.live { color:var(--green); border-color:var(--green) }
+    .para-principles { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:4px 0 36px }
+    .para-principle { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px }
+    .para-principle h3 { margin:0 0 6px; font-size:1rem; color:var(--text) }
+    .para-principle p { margin:0; color:var(--text-muted); font-size:.88rem; line-height:1.5 }
   </style>
 </head>
 <body>
@@ -106,18 +121,47 @@
     <section class="page-hero">
       <div class="page-hero-icon anim" style="animation-delay:0.1s"><img width="72" height="72" src="img/Icons/icons/Paranormal/clairvoyance.png" alt=""></div>
       <h1 class="anim" style="animation-delay:0.2s">
-        <span class="gradient-text">Those That Matter to Me, Thus Far...</span>
+        <span class="gradient-text">The UAP Record</span>
       </h1>
       <div class="page-hero-tagline anim" style="animation-delay:0.35s">Is there a there, there?</div>
     </section>
 
-    <!-- ══════ FEATURED: UAP SHAPE CENSUS ══════ -->
-    <a href="ufo-shapes.html" class="anim para-census-card" id="paraCensusCard" style="animation-delay:0.4s">
+    <p class="para-lede anim" style="animation-delay:0.38s">A map of the UAP phenomenon as people describe it in public: who says what, when, about whom, and on what basis. It records where accounts agree, differ and conflict. It never rules on whether a claim is true, and every quote and number leads back to its source.</p>
+
+    <div class="para-section-head anim" style="animation-delay:0.4s">The research</div>
+
+    <!-- ══════ CLAIMS DATABASE (not yet public) ══════ -->
+    <div class="anim para-census-card is-soon" id="paraClaimsCard" style="animation-delay:0.42s">
+      <div class="para-census-icon"><img width="56" height="56" src="img/Icons/icons/References/research.png" alt=""></div>
+      <div class="para-census-body">
+        <div class="para-census-kicker">Research project <span class="para-status">In preparation</span></div>
+        <h2 class="para-census-title">The Claims Database</h2>
+        <p class="para-census-desc">Interviews, books, testimony and government documents broken into single, attributed claims, each with its exact page, paragraph or timestamp. Cases open here one at a time, once each has been checked and cited in full.</p>
+      </div>
+    </div>
+
+    <!-- ══════ WITNESS SCENES ══════ -->
+    <a href="witness-scenes.html" class="anim para-census-card" id="paraWitnessCard" style="animation-delay:0.46s">
+      <div class="para-census-icon"><img width="56" height="56" src="img/Icons/icons/UFO/alien.png" alt=""></div>
+      <div class="para-census-body">
+        <div class="para-census-kicker">Research project <span class="para-status live">Live</span></div>
+        <h2 class="para-census-title">Witness Scenes</h2>
+        <p class="para-census-desc">Sightings rebuilt to scale from the witness's own words. Stand where they stood, swap in a balloon, a cloud or a drone, and see whether any of them could have looked like what they described. Every setting and result shows where it comes from.</p>
+        <div class="para-census-stats" id="paraWitnessStats" hidden>
+          <span class="para-census-stat"><b id="witnessCases">—</b> <span id="witnessCasesWord">cases</span></span>
+          <span class="para-census-stat"><b id="witnessCands">—</b> candidates tested</span>
+        </div>
+      </div>
+      <div class="para-census-go">Explore →</div>
+    </a>
+
+    <!-- ══════ UAP SHAPE CENSUS ══════ -->
+    <a href="ufo-shapes.html" class="anim para-census-card" id="paraCensusCard" style="animation-delay:0.5s">
       <div class="para-census-icon"><img width="56" height="56" src="img/Icons/icons/UFO/ufo.png" alt=""></div>
       <div class="para-census-body">
-        <div class="para-census-kicker">Research project</div>
+        <div class="para-census-kicker">Research project <span class="para-status live">Live</span></div>
         <h2 class="para-census-title">The UAP Shape Census</h2>
-        <p class="para-census-desc">Every craft shape — disc, sphere, triangle, cigar, Tic-Tac, egg — counted across ingested books and correlated source by source, each mention cited back to where it was found.</p>
+        <p class="para-census-desc">Every craft shape (disc, sphere, triangle, cigar, Tic-Tac, egg) counted across ingested books and compared source by source, each mention cited back to where it was found.</p>
         <div class="para-census-stats" id="paraCensusStats" hidden>
           <span class="para-census-stat"><b id="censusMentions">—</b> mentions</span>
           <span class="para-census-stat"><b id="censusSources">—</b> sources</span>
@@ -127,55 +171,13 @@
       <div class="para-census-go">Explore →</div>
     </a>
 
-    <!-- ══════ FEATURED: WITNESS SCENES ══════ -->
-    <a href="witness-scenes.html" class="anim para-census-card" id="paraWitnessCard" style="animation-delay:0.42s">
-      <div class="para-census-icon"><img width="56" height="56" src="img/Icons/icons/UFO/alien.png" alt=""></div>
-      <div class="para-census-body">
-        <div class="para-census-kicker">Research project</div>
-        <h2 class="para-census-title">Witness Scenes</h2>
-        <p class="para-census-desc">Sightings rebuilt to scale from the witness's own words. Stand where they stood, swap in a balloon, a cloud or a drone, and see whether any of them could have looked like what they described.</p>
-        <div class="para-census-stats" id="paraWitnessStats" hidden>
-          <span class="para-census-stat"><b id="witnessCases">—</b> cases</span>
-          <span class="para-census-stat"><b id="witnessCands">—</b> candidates tested</span>
-        </div>
-      </div>
-      <div class="para-census-go">Explore →</div>
-    </a>
-
-    <!-- ══════ FILTERS ══════ -->
-    <div class="anim" style="animation-delay:0.45s;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px" id="paraFilterBar">
-      <div class="filter-dropdown" id="paraCategoryDropdown" style="margin-bottom:0">
-        <button class="filter-dropdown-btn" id="paraCategoryBtn">
-          Category: <span class="filter-active-label" id="paraCategoryLabel">All</span>
-          <span class="filter-arrow">▼</span>
-        </button>
-        <div class="filter-dropdown-panel" id="paraCategoryFilters"></div>
-      </div>
-      <div class="filter-dropdown" id="paraTypeDropdown" style="margin-bottom:0">
-        <button class="filter-dropdown-btn" id="paraTypeBtn">
-          Type: <span class="filter-active-label" id="paraTypeLabel">All</span>
-          <span class="filter-arrow">▼</span>
-        </button>
-        <div class="filter-dropdown-panel" id="paraTypeFilters"></div>
-      </div>
-    </div>
-
-    <!-- ══════ CONTENT GRID ══════ -->
-    <div class="media-grid anim" style="animation-delay:0.5s" id="paraGrid">
-      <div class="t-loading" id="paraLoading">
-        <div class="t-loading-dots">
-          <div class="t-loading-dot"></div>
-          <div class="t-loading-dot"></div>
-          <div class="t-loading-dot"></div>
-        </div>
-        Loading...
-      </div>
-    </div>
-
-    <!-- ══════ EMPTY STATE ══════ -->
-    <div class="empty-state" id="paraEmpty" style="display:none">
-      <div class="empty-icon"><img src="img/Icons/icons/Nothing_To_See/eye.png" alt="" style="width:48px;height:48px;object-fit:contain"></div>
-      <div class="empty-text">Nothing here yet — check back soon.<br>The unknown awaits.</div>
+    <!-- ══════ HOW THE RECORD IS KEPT ══════ -->
+    <div class="para-section-head reveal">How the record is kept</div>
+    <div class="para-principles reveal">
+      <div class="para-principle"><h3>Attributed</h3><p>Every claim is someone's: "the witness states that...", never the bare fact.</p></div>
+      <div class="para-principle"><h3>Located</h3><p>Every claim carries its page, paragraph or timestamp. No locator, no claim.</p></div>
+      <div class="para-principle"><h3>Traced</h3><p>Every number in a reconstruction says whether it is a witness's words, a record, a published figure or an analyst's choice.</p></div>
+      <div class="para-principle"><h3>No verdicts</h3><p>Agreements, contradictions and silences are all recorded. Deciding what happened is left to you.</p></div>
     </div>
 
     <!-- ══════ MORE FROM ALAN'S BRAIN ══════ -->
@@ -209,34 +211,20 @@
   </div><!-- /.page -->
 
 <script>
-  /* ── Data ── */
-  var entries = [];
-  var currentCategory = 'all';
-  var currentType = 'all';
+  /* Populate the Witness Scenes card from the case list */
+  fetch('data/witness/cases.json')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var cs = (d && d.cases) || [];
+      if (!cs.length) return;
+      document.getElementById('witnessCases').textContent = cs.length;
+      document.getElementById('witnessCasesWord').textContent = cs.length === 1 ? 'case' : 'cases';
+      document.getElementById('witnessCands').textContent = cs.reduce(function(n, c){ return n + (c.candidates || 0); }, 0);
+      document.getElementById('paraWitnessStats').hidden = false;
+    })
+    .catch(function(){ /* card stays description-only */ });
 
-  var TYPE_ICONS = {
-    'video': '🎬',
-    'article': '📰',
-    'photo': '📸',
-    'writing': '✍️',
-    'podcast': '🎙️',
-    'documentary': '🎥',
-    'book': '📖',
-    'case': '📋'
-  };
-
-  var CATEGORY_ICONS = {
-    'UFOs': '🛸',
-    'Ghosts': '👻',
-    'Cryptids': '🦶',
-    'Psychic': '🔮',
-    'Unexplained': '❓',
-    'Conspiracy': '🕵️',
-    'Ancient': '🏛️',
-    'Other': '🌀'
-  };
-
-  /* Populate the UAP Shape Census featured card with live counts */
+  /* Populate the UAP Shape Census card with live counts */
   fetch('data/ufo-shapes/summary.json')
     .then(function(r){ return r.json(); })
     .then(function(s){
@@ -248,178 +236,6 @@
       document.getElementById('paraCensusStats').hidden = false;
     })
     .catch(function(){ /* card stays description-only */ });
-
-  /* Populate the Witness Scenes featured card from the case list */
-  fetch('data/witness/cases.json')
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var cs = (d && d.cases) || [];
-      if (!cs.length) return;
-      document.getElementById('witnessCases').textContent = cs.length;
-      document.getElementById('witnessCands').textContent = cs.reduce(function(n, c){ return n + (c.candidates || 0); }, 0);
-      document.getElementById('paraWitnessStats').hidden = false;
-    })
-    .catch(function(){ /* card stays description-only */ });
-
-  fetch('data/paranormal.json')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      entries = data;
-      document.getElementById('paraLoading').style.display = 'none';
-      if (entries.length === 0) {
-        document.getElementById('paraEmpty').style.display = 'block';
-        return;
-      }
-      buildFilters();
-      renderGrid();
-    })
-    .catch(function() {
-      document.getElementById('paraLoading').innerHTML = 'Failed to load entries. Try refreshing.';
-    });
-
-  function esc(s) {
-    var d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
-  }
-
-  function buildFilters() {
-    // Category filters
-    var categories = [];
-    entries.forEach(function(e) {
-      if (e.category && categories.indexOf(e.category) === -1) categories.push(e.category);
-    });
-    if (categories.length <= 1) {
-      document.getElementById('paraCategoryDropdown').style.display = 'none';
-    } else {
-      var catHtml = '<button class="tag-pill active" data-category="all">All</button>';
-      categories.sort().forEach(function(c) {
-        var icon = CATEGORY_ICONS[c] || '';
-        catHtml += '<button class="tag-pill" data-category="' + esc(c) + '">' + icon + (icon ? ' ' : '') + esc(c) + '</button>';
-      });
-      document.getElementById('paraCategoryFilters').innerHTML = catHtml;
-    }
-
-    // Type filters
-    var types = [];
-    entries.forEach(function(e) {
-      if (e.type && types.indexOf(e.type) === -1) types.push(e.type);
-    });
-    if (types.length <= 1) {
-      document.getElementById('paraTypeDropdown').style.display = 'none';
-    } else {
-      var typeHtml = '<button class="tag-pill active" data-type="all">All</button>';
-      types.sort().forEach(function(t) {
-        var icon = TYPE_ICONS[t] || '';
-        typeHtml += '<button class="tag-pill" data-type="' + esc(t) + '">' + icon + (icon ? ' ' : '') + esc(t) + '</button>';
-      });
-      document.getElementById('paraTypeFilters').innerHTML = typeHtml;
-    }
-  }
-
-  function renderGrid() {
-    var filtered = entries.slice();
-
-    if (currentCategory !== 'all') {
-      filtered = filtered.filter(function(e) { return e.category === currentCategory; });
-    }
-    if (currentType !== 'all') {
-      filtered = filtered.filter(function(e) { return e.type === currentType; });
-    }
-
-    if (filtered.length === 0) {
-      document.getElementById('paraGrid').innerHTML = '';
-      document.getElementById('paraEmpty').style.display = 'block';
-      return;
-    }
-    document.getElementById('paraEmpty').style.display = 'none';
-
-    var html = '';
-    filtered.forEach(function(e) {
-      var typeIcon = TYPE_ICONS[e.type] || '📌';
-      var catIcon = CATEGORY_ICONS[e.category] || '🌀';
-
-      html += '<div class="media-card para-card reveal visible">';
-
-      // Thumbnail/image
-      if (e.image) {
-        html += '<div class="para-card-img"><img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy"></div>';
-      }
-
-      // Tags row
-      html += '<div class="para-card-tags">';
-      html += '<span class="evidence-tag">' + typeIcon + ' ' + esc(e.type || 'other') + '</span>';
-      html += '<span class="evidence-tag">' + catIcon + ' ' + esc(e.category || 'Other') + '</span>';
-      html += '</div>';
-
-      // Title
-      html += '<h3 class="para-card-title">' + esc(e.title) + '</h3>';
-
-      // Description
-      if (e.description) {
-        html += '<div class="para-card-desc">' + esc(e.description) + '</div>';
-      }
-
-      // Conviction meter (optional — carry over from UFO page)
-      if (e.conviction) {
-        html += '<div class="conviction-meter">' +
-          '<div class="conviction-bar"><div class="conviction-fill" style="width:' + (e.conviction * 10) + '%"></div></div>' +
-          '<span class="conviction-label">' + e.conviction + '/10</span>' +
-        '</div>';
-      }
-
-      // Source/link
-      if (e.url) {
-        html += '<a href="' + esc(e.url) + '" target="_blank" rel="noopener" class="para-card-link">View source ↗</a>';
-      }
-
-      html += '</div>';
-    });
-
-    document.getElementById('paraGrid').innerHTML = html;
-  }
-
-  /* ── Dropdown toggles ── */
-  (function() {
-    ['paraCategoryDropdown', 'paraTypeDropdown'].forEach(function(id) {
-      var dropdown = document.getElementById(id);
-      var btn = dropdown.querySelector('.filter-dropdown-btn');
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var otherId = id === 'paraCategoryDropdown' ? 'paraTypeDropdown' : 'paraCategoryDropdown';
-        document.getElementById(otherId).classList.remove('open');
-        dropdown.classList.toggle('open');
-      });
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('paraCategoryDropdown').classList.remove('open');
-      document.getElementById('paraTypeDropdown').classList.remove('open');
-    });
-  })();
-
-  /* ── Category filter events ── */
-  document.getElementById('paraCategoryFilters').addEventListener('click', function(e) {
-    var btn = e.target.closest('.tag-pill');
-    if (!btn || btn.dataset.category === undefined) return;
-    currentCategory = btn.dataset.category;
-    document.querySelectorAll('#paraCategoryFilters .tag-pill').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    document.getElementById('paraCategoryLabel').textContent = currentCategory === 'all' ? 'All' : currentCategory;
-    document.getElementById('paraCategoryDropdown').classList.remove('open');
-    renderGrid();
-  });
-
-  /* ── Type filter events ── */
-  document.getElementById('paraTypeFilters').addEventListener('click', function(e) {
-    var btn = e.target.closest('.tag-pill');
-    if (!btn || btn.dataset.type === undefined) return;
-    currentType = btn.dataset.type;
-    document.querySelectorAll('#paraTypeFilters .tag-pill').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    document.getElementById('paraTypeLabel').textContent = currentType === 'all' ? 'All' : (TYPE_ICONS[currentType] || '') + ' ' + currentType;
-    document.getElementById('paraTypeDropdown').classList.remove('open');
-    renderGrid();
-  });
 
   /* ── Scroll reveal ── */
   var revealEls = document.querySelectorAll('.reveal');

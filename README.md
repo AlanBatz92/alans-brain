@@ -13,7 +13,7 @@ A personal indie web project. Built with HTML, CSS, and JS — no frameworks, no
 | **Soundboards** (`soundboards.html`) | 5 boards with categorized audio clips, rotating character icons |
 | **Art Gallery** (`art.html`) | Slideshow + lightbox gallery |
 | **Photo Gallery** (`photos.html`) | Masonry photo grid |
-| **Paranormal** (`paranormal.html`) | Curated paranormal media grid |
+| **Paranormal** (`paranormal.html`) | The UAP Record: claims database (in preparation), Witness Scenes, UAP Shape Census |
 | **Pride and Identity** (`transart.html`) | Art, polyamory, and resources tabs |
 | **Personal Projects** (`projects.html`) | Hub for the Spotify / setlist.fm tool below |
 | **Setlist to Spotify** (`setlist-spotify.html`) | Turn one or more concert setlists into a Spotify playlist |
@@ -55,7 +55,6 @@ Every page is JSON-driven. Edit the data file, drop in any media files, and the 
 | A YouTube channel | `data/youtube.json` | `img/youtube/` |
 | A photo | `data/photos.json` | `img/photos/full/` + `img/photos/thumbs/` |
 | An artwork | `data/art.json` | `img/art/full/` + `img/art/thumbs/` |
-| A paranormal entry | `data/paranormal.json` | `img/paranormal/` (optional) |
 | Soundboard clips | `data/soundboards/{id}.json` | `audio/{id}/` |
 
 ## Themes
