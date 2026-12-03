@@ -222,6 +222,14 @@ venue sites), only adding a source once its fetch is proven reliable.
 
 ---
 
+### 4d. Witness Scenes — next  (source of truth: private UAP hub repo, `scenes/`)
+- Next cases: Santa Ana 1965 (Heflin), McMinnville 1950 (Trent), Socorro 1964 (Zamora), once Alan has gathered the materials for each.
+- Port the Villa Carlos Paz (1968) indoor scene as the engine's room module.
+- Cheyenne open items: 7 values still from memory (sound levels, skylight fraction, Magnus coefficients, pool cue butt), a refraction sensitivity run, the ridge crest distance as a range.
+- Update the hub's `tools/publish_site.py` to write the new engine layout (it still writes the old r128 `witness/engine.js`).
+- Case page: consider the site's dark theme / nav bar for the case page, and moving the 3D view above the intro on phones.
+- Hub: filters by decade / region once there are several cases.
+
 ## ○ Later
 
 ### 5. Citation link resolution
@@ -258,6 +266,14 @@ Two parts, both asset-gated:
 ---
 
 ## ✓ Done (recent)
+
+- **2026-12-03** — **Witness Scenes: shared engine on vendored three.js 0.187.0, value tracing, Cheyenne v1.3.0.**
+  `witness/engine/` replaces `witness/engine.js`; `lib/three/0.187.0/`; per-case `trace.json`. See `Build History.md` (2026-12-03).
+
+- **2026-11-07** — **Witness Scenes: hub + first case.** `witness-scenes.html` (cards from `data/witness/cases.json`),
+  shared `witness/engine.js`, first case `witness/EV-20220215-USCO-CHEYENNEMTN/`, featured card on Paranormal, Stack
+  page note + glossary. Generated from the private `witness-scenes` repo (`tools/publish_site.py`). See
+  `Build History.md` (2026-11-07).
 
 - **2026-06-29** — **UAP Shape Census: reframed as a vernacular/zeitgeist census + the "described as"
   view.** Direction shift (Alan): it measures *how the culture describes* the phenomenon (the
