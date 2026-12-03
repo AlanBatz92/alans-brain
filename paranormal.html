@@ -155,22 +155,6 @@
       <div class="para-census-go">Explore →</div>
     </a>
 
-    <!-- ══════ UAP SHAPE CENSUS ══════ -->
-    <a href="ufo-shapes.html" class="anim para-census-card" id="paraCensusCard" style="animation-delay:0.5s">
-      <div class="para-census-icon"><img width="56" height="56" src="img/Icons/icons/UFO/ufo.png" alt=""></div>
-      <div class="para-census-body">
-        <div class="para-census-kicker">Research project <span class="para-status live">Live</span></div>
-        <h2 class="para-census-title">The UAP Shape Census</h2>
-        <p class="para-census-desc">Every craft shape (disc, sphere, triangle, cigar, Tic-Tac, egg) counted across ingested books and compared source by source, each mention cited back to where it was found.</p>
-        <div class="para-census-stats" id="paraCensusStats" hidden>
-          <span class="para-census-stat"><b id="censusMentions">—</b> mentions</span>
-          <span class="para-census-stat"><b id="censusSources">—</b> sources</span>
-          <span class="para-census-stat"><b id="censusShapes">—</b> shapes</span>
-        </div>
-      </div>
-      <div class="para-census-go">Explore →</div>
-    </a>
-
     <!-- ══════ HOW THE RECORD IS KEPT ══════ -->
     <div class="para-section-head reveal">How the record is kept</div>
     <div class="para-principles reveal">
@@ -224,18 +208,6 @@
     })
     .catch(function(){ /* card stays description-only */ });
 
-  /* Populate the UAP Shape Census card with live counts */
-  fetch('data/ufo-shapes/summary.json')
-    .then(function(r){ return r.json(); })
-    .then(function(s){
-      var t = s && s.totals;
-      if (!t || !t.mentions) return;  // leave the card description-only until there's data
-      document.getElementById('censusMentions').textContent = t.mentions.toLocaleString();
-      document.getElementById('censusSources').textContent = t.sources;
-      document.getElementById('censusShapes').textContent = t.shapes;
-      document.getElementById('paraCensusStats').hidden = false;
-    })
-    .catch(function(){ /* card stays description-only */ });
 
   /* ── Scroll reveal ── */
   var revealEls = document.querySelectorAll('.reveal');

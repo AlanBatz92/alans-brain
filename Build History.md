@@ -16,11 +16,13 @@ Alan retired the old Paranormal page: the section now focuses only on his UAP re
 the witness reconstructions).
 
 - `paranormal.html` keeps its address (every page's nav links to it) but is rebuilt: hero "The UAP Record", a
-  one-paragraph statement of the archivist stance, three research cards and a "How the record is kept" strip
+  one-paragraph statement of the archivist stance, two research cards and a "How the record is kept" strip
   (attributed, located, traced, no verdicts).
 - **The Claims Database** card says "In preparation" and has no link. Claims reach the site only through the
   publishing gate in the private UAP hub repo, which is not built yet.
-- **Witness Scenes** and **the UAP Shape Census** cards are marked Live with their live counts.
+- **Witness Scenes** is marked Live with its live counts.
+- **The UAP Shape Census card is removed.** Alan sees the census as a rough early draft of what the claims
+  database will do; it comes back once the database is up. `ufo-shapes.html` itself stays where it is.
 - Removed: the curated media grid, its category/type filters and `data/paranormal.json` (it was empty).
 - Verified locally (headless Chromium, 1280 px and 390 px): no page errors, no sideways scroll, counts load.
 
