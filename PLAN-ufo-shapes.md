@@ -1,5 +1,10 @@
 # PLAN — The UAP Shape Census
 
+> **RETIRED 2026-12-03 (Alan).** The claims database in the private UAP hub supersedes the census: craft
+> mentions will be searched and tabulated there. `ufo-shapes.html`, the `ufo-shapes/` toolkit and
+> `data/ufo-shapes/` were removed from this repo; they are in git history (last on `main` at `20e9780`).
+> This plan stays as a design record.
+
 > Comprehensive guide for future sessions. Read this before touching the
 > `ufo-shapes/` toolkit, `ufo-shapes.html`, or `data/ufo-shapes/`.
 >
