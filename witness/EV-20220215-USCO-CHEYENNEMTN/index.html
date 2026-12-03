@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="case-dir" content="./">
 <title>Cheyenne Mountain Sighting: Candidate Viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,8 +147,8 @@ ul.trust { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 84
 <main>
 <p style="margin:0 0 -8px; font-size:13px"><a href="../../witness-scenes.html" style="color:var(--ink-2)">&larr; All witness scenes</a> &middot; <a href="../../paranormal.html" style="color:var(--ink-2)">Paranormal</a></p>
 <header>
-  <h1>Cheyenne Mountain, 15 February 2022: what could it have been?</h1>
-  <p class="sub">Five soldiers at the top of a flight of stairs on Fort Carson saw a still, white, panel-textured ellipsoid over Cheyenne Mountain in late morning, glanced at each other, and it was gone. Pick a candidate on the right. Each one is placed exactly where it would have to be to look the way the witnesses said: same direction, same height above the ridge, same size against a thumb at arm's length. Then play the event and see what each would have looked like, how it would have moved, and what would still be in the sky when they looked back.</p>
+  <h1>Loading the case</h1>
+  <p class="sub"></p>
   <div class="meta"><span>Case <span class="mono" id="case-id">EV-20220215-USCO-CHEYENNEMTN</span></span><span>Model version <span class="mono" id="geom-version">1.2.0</span></span><span>Sources: 2026 podcast interview, 2022 slide, FBI 2024 and 2025 records, IC analysis, METAR and sounding archives</span><span>Not peer reviewed</span></div>
 </header>
 
@@ -252,10 +253,9 @@ ul.trust { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 84
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-h"><button type="button" class="x" id="pop-x" aria-label="Close">&times;</button><div id="pop-body"></div></div>
 
-<script id="case-data" type="application/json"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="../engine.js?v=a48d218b"></script>
+<script type="importmap">{"imports": {"three": "../../lib/three/0.187.0/three.module.js", "three/addons/": "../../lib/three/0.187.0/addons/"}}</script>
+<script type="module" src="../engine/sky.js?v=1064f3b4"></script>
+<script type="module" src="../engine/trace.js?v=34337a29"></script>
 <script data-goatcounter="https://dbatz92.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,12 +1,31 @@
-/* Witness scene candidate viewer: a case-agnostic engine.
-   Data comes from the inline <script id="case-data"> block, or from case-data.json beside the page.
+/* Witness scene viewer: the shared engine for alansbrain.com (sky module).
+   Ported 2026-12-03 from the Cheyenne Mountain artifact (three.js r128, global scripts) to three.js 0.187.0
+   loaded as ES modules through the page's import map. Behaviour is unchanged; see PORTING.md for each edit.
+   Data comes from scenes/cases/<case id>/case-data.json, chosen by ?case=<id> in the page URL.
    Geometry mirrors model/geometry.py (analytic ellipsoid projection); tests/viewer_check.py holds them together. */
 "use strict";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+/* r128 rendered in linear colour with "legacy" light units. Keep that look: no colour management,
+   linear output, and light intensities times pi (three.js r155 removed legacy light units). */
+THREE.ColorManagement.enabled = false;
+const LIGHT_UNIT = Math.PI;
+function caseDir() {
+  // A case page under witness/<EVENT_ID>/ names its data folder with <meta name="case-dir" content="./">;
+  // a shared viewer page takes ?case=<EVENT_ID> and reads cases/<EVENT_ID>/.
+  const m = document.querySelector('meta[name="case-dir"]');
+  if (m) return m.content;
+  const id = new URLSearchParams(location.search).get("case") || (document.querySelector('meta[name="default-case"]') || {}).content;
+  return id && /^EV-[0-9]{8}-[A-Z0-9]+-[A-Z0-9]+$/.test(id) ? `cases/${id}/` : null;
+}
 (function boot() {
   const el = document.getElementById("case-data");
   const txt = el && el.textContent.trim();
   if (txt) return start(JSON.parse(txt));
-  const src = (document.querySelector('meta[name="case-data"]') || {}).content || "case-data.json";
+  const dir = caseDir();
+  if (dir === null) { document.body.insertAdjacentHTML("afterbegin", `<p style="padding:20px">No valid case id in the address (?case=EV-...).</p>`); return; }
+  const src = `${dir}case-data.json`;
   fetch(src).then((r) => r.json()).then(start).catch((e) => { document.body.insertAdjacentHTML("afterbegin", `<p style="padding:20px">Could not load case data (${String(e)}).</p>`); });
 })();
 
@@ -409,18 +428,18 @@ function buildCand(c) {
 }
 function sunVec(s) { return new THREE.Vector3(Math.sin(s.az * D2R) * Math.cos(s.alt * D2R), Math.sin(s.alt * D2R), -Math.cos(s.az * D2R) * Math.cos(s.alt * D2R)); }
 function initThree() {
-  if (typeof THREE === "undefined" || !THREE.OrbitControls) { $("fallback").style.display = "grid"; return; }
+  if (!THREE || !OrbitControls) { $("fallback").style.display = "grid"; return; }
   const canvas = $("scene");
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true }); } catch (err) { $("fallback").style.display = "grid"; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   const scene = new THREE.Scene();
   const HOR = new THREE.Color(0xc7d8e6);
   scene.fog = new THREE.Fog(HOR, 0, P.visibility_mi * FT_MI * S);
   const cam = new THREE.PerspectiveCamera(20, 1, 0.002, 30000);
-  const controls = new THREE.OrbitControls(cam, canvas); controls.enabled = false;
-  scene.add(new THREE.HemisphereLight(0xcfe0f2, 0x7a6a55, 0.5));
-  const sun = new THREE.DirectionalLight(0xfff6e8, 1.0); scene.add(sun); scene.add(sun.target);
+  const controls = new OrbitControls(cam, canvas); controls.enabled = false;
+  scene.add(new THREE.HemisphereLight(0xcfe0f2, 0x7a6a55, 0.5 * LIGHT_UNIT));
+  const sun = new THREE.DirectionalLight(0xfff6e8, 1.0 * LIGHT_UNIT); scene.add(sun); scene.add(sun.target);
   // sky dome
   const sky = new THREE.Mesh(new THREE.SphereGeometry(12000, 64, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,

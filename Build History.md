@@ -10,6 +10,30 @@
 
 ---
 
+## 2026-12-03 — Witness Scenes: one shared engine, value tracing, Cheyenne Mountain v1.3.0
+
+The Witness Scenes viewer moved to a single engine that every case will share, with each case as data files, and
+every number on a case page now says where it comes from.
+
+- **three.js 0.187.0 vendored** in `lib/three/0.187.0/` (`three.module.js`, `three.core.js`, OrbitControls, MIT
+  licence; copied from the npm package). Loaded through an import map, so no CDN and no build step. The r128 engine
+  (`witness/engine.js`, CDN scripts) is removed.
+- **`witness/engine/sky.js`**: the outdoor sky module, ported from r128. Port settings: colour management off,
+  linear output, light intensities times pi (r155 dropped the legacy light units). Checked against the r128 page
+  in the same headless browser: mean pixel difference 0.13 of 255, none over 16. A case page sets
+  `<meta name="case-dir" content="./">`; a shared viewer can instead take `?case=<EVENT_ID>`.
+- **`witness/engine/trace.js`**: a "Where every value comes from" panel at the top of the appendix (counts by kind:
+  witness statement, record, published, from memory, analyst choice, computed; untraced and from-memory values
+  listed by name) and tap-a-number traces with source links, inputs and method.
+- **Cheyenne Mountain is v1.3.0** (`witness/EV-20220215-USCO-CHEYENNEMTN/`): 8 values that were from memory now cite
+  sources; the airliner areal mass is corrected from 730 to 756 kg/m2 (Boeing 747-400). New `trace.json`: 23
+  settings, 46 constants and 1,087 results, all traced. An independent blind recheck of the key numbers agreed.
+- Source of truth is now the private UAP hub repo, folder `scenes/` (moved from the standalone witness-scenes repo).
+- Verified locally (`python -m http.server`, headless Chromium): case page, hub and Paranormal load with no page
+  errors at 1280 px and 390 px, no sideways scroll; version 1.3.0 shown; provenance panel present.
+
+---
+
 ## 2026-11-07 — Witness Scenes: hub + first case (Cheyenne Mountain 2022)
 
 New research section under Paranormal: sightings rebuilt to scale from the witness's own words, with candidate
