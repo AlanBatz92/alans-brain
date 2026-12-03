@@ -15,8 +15,8 @@
 Alan retired the old Paranormal page: the section now focuses only on his UAP research (the claims database and
 the witness reconstructions).
 
-- `paranormal.html` keeps its address (every page's nav links to it) but is rebuilt: hero "The UAP Record", a
-  one-paragraph statement of the archivist stance, two research cards and a "How the record is kept" strip
+- `paranormal.html` keeps its address (every page's nav links to it) but is rebuilt: hero "The UAP Record" (no intro
+  paragraph for now; Alan will write one later), two research cards and a "How the record is kept" strip
   (attributed, located, traced, no verdicts).
 - **The Claims Database** card says "In preparation" and has no link. Claims reach the site only through the
   publishing gate in the private UAP hub repo, which is not built yet.
