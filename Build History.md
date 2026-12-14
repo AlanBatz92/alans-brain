@@ -10,6 +10,24 @@
 
 ---
 
+## 2026-12-14 — Cheyenne case: transcript lines read corrected (case 1.3.1)
+
+Alan proofed the Cheyenne transcripts with the transcriber's new proof pass and asked for the site's case file to
+show the corrected text.
+
+- The site's quotes come from the case package's own transcript (a separate, earlier run of the same podcast), not
+  from the transcriber's corrected export, so the fix is made in the package: the hub's `model/viewer_data.py` now
+  applies the case's `transcript_fixes.csv` word fixes to the cited lines and the claims' excerpts when it builds
+  `case-data.json`. The SRT stays as transcribed and `run_all.py` still checks every excerpt against it
+  (PASS 34, FAIL 0).
+- Lines changed: "group skiff" to SCIF, "geo and analysts" to GEOINT analysts, "Cheyenne mountain space for a space"
+  to Cheyenne Mountain Space Force Station, "reported to Arrow" to AARO, "a Arrow stat balloon" to aerostat;
+  excerpts C03 and C43. Two fix rows (T02, T04) now also name the lines they were missing.
+- `witness/engine/sky.js`: a word fix note under a line now says what was transcribed, since the line itself
+  reads corrected. Hash bumped in the case page. `trace.json` and `data/witness/cases.json` say 1.3.1.
+- Verified locally (headless Chromium): version 1.3.1 shown, reader and claims show the corrected words, the
+  fixes table still lists them as transcribed.
+
 ## 2026-12-03 — Paranormal becomes "The UAP Record"
 
 Alan retired the old Paranormal page: the section now focuses only on his UAP research (the claims database and

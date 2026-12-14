@@ -272,6 +272,9 @@ Two parts, both asset-gated:
 
 ## ✓ Done (recent)
 
+- **2026-12-14** — **Cheyenne case 1.3.1: transcript lines read corrected.** Cited lines and claim excerpts
+  carry the case's transcript fixes; the reader notes what was transcribed. See `Build History.md` (2026-12-14).
+
 - **2026-12-03** — **Paranormal becomes "The UAP Record".** Media grid and `data/paranormal.json` removed;
   cards for the Claims Database (in preparation) and Witness Scenes. **UAP Shape Census retired** (page, toolkit and data
   removed; superseded by the claims database). Closes the old "tidy the

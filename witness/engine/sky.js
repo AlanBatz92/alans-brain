@@ -798,7 +798,10 @@ function reader() {
   const rows = CUES.filter((c) => (!only || USED[c.i]) && (!q || (c.tx + " " + c.sp).toLowerCase().includes(q)));
   $("rd-count").textContent = `${rows.length} lines`;
   $("reader").innerHTML = rows.map((c) => {
-    const fx = (SPFIX[c.i] || []).map((f) => `<div class="fix">${esc(f.id)} ${f.kind === "speaker" ? "speaker label" : esc(f.kind)}: ${esc(f.corrected)} (${esc(f.reason)})</div>`).join("");
+    // Word fixes are already in the line (case package 1.3.1): the note keeps what was heard.
+    const fx = (SPFIX[c.i] || []).map((f) => f.kind === "speaker"
+      ? `<div class="fix">${esc(f.id)} speaker label: ${esc(f.corrected)} (${esc(f.reason)})</div>`
+      : `<div class="fix">${esc(f.id)} ${esc(f.kind)}, transcribed as “${esc(f.as_transcribed)}”: ${esc(f.corrected)} (${esc(f.reason)})</div>`).join("");
     return `<div class="cue ${USED[c.i] ? "used" : ""}" id="cue-${c.i}"><span class="tm">${mmss(c.t)}</span><span class="sp">${esc(c.sp)}</span><span class="tx">${markCue(c)}${fx}${USED[c.i] ? `<span class="tags">${USED[c.i].map(cl).join("")}</span>` : ""}</span></div>`;
   }).join("");
 }
